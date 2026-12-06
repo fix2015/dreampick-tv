@@ -3,62 +3,68 @@
     {
       "id": "dream_bedroom",
       "name": "Dream Bedroom",
-      "emoji": "\ud83d\udecf\ufe0f",
+      "emoji": "🛏️",
       "questionCount": 6
     },
     {
       "id": "dream_candy",
       "name": "Dream Candy",
-      "emoji": "\ud83c\udf6c",
+      "emoji": "🍬",
       "questionCount": 8
     },
     {
       "id": "dream_car",
       "name": "Dream Car",
-      "emoji": "\ud83d\ude97",
+      "emoji": "🚗",
       "questionCount": 7
     },
     {
       "id": "dream_pet",
       "name": "Dream Pet",
-      "emoji": "\ud83d\udc3e",
+      "emoji": "🐾",
       "questionCount": 10
     },
     {
       "id": "dream_robot",
       "name": "Dream Robot",
-      "emoji": "\ud83e\udd16",
+      "emoji": "🤖",
       "questionCount": 8
     },
     {
       "id": "dream_school",
       "name": "Dream School",
-      "emoji": "\ud83c\udf92",
+      "emoji": "🎒",
       "questionCount": 7
     },
     {
       "id": "dream_space",
       "name": "Dream Space",
-      "emoji": "\ud83d\ude80",
+      "emoji": "🚀",
       "questionCount": 4
     },
     {
       "id": "dream_superpower",
       "name": "Dream Superpower",
-      "emoji": "\u26a1",
+      "emoji": "⚡",
       "questionCount": 4
     },
     {
       "id": "dream_treehouse",
       "name": "Dream Treehouse",
-      "emoji": "\ud83c\udf33",
+      "emoji": "🌳",
       "questionCount": 5
     },
     {
       "id": "dream_vacation",
       "name": "Dream Vacation",
-      "emoji": "\u2708\ufe0f",
+      "emoji": "✈️",
       "questionCount": 12
+    },
+    {
+      "id": "dream_house",
+      "name": "Dream House",
+      "emoji": "🏠",
+      "questionCount": 3
     }
   ],
   "questions": [
@@ -2329,6 +2335,102 @@
           "id": 3,
           "label": "Mystery Pick",
           "image": "choose_your_camping/3.png",
+          "rarity": "rare",
+          "isMystery": true
+        }
+      ]
+    },
+    {
+      "id": "dream_house_6",
+      "categoryId": "dream_house",
+      "prompt": "CHOOSE YOUR GARDEN",
+      "slug": "choose_your_garden",
+      "images": [
+        "choose_your_garden/1.png",
+        "choose_your_garden/2.png",
+        "choose_your_garden/3.png"
+      ],
+      "options": [
+        {
+          "id": 1,
+          "label": "Option 1",
+          "image": "choose_your_garden/1.png",
+          "rarity": "common"
+        },
+        {
+          "id": 2,
+          "label": "Option 2",
+          "image": "choose_your_garden/2.png",
+          "rarity": "common"
+        },
+        {
+          "id": 3,
+          "label": "Mystery Pick",
+          "image": "choose_your_garden/3.png",
+          "rarity": "rare",
+          "isMystery": true
+        }
+      ]
+    },
+    {
+      "id": "dream_house_7",
+      "categoryId": "dream_house",
+      "prompt": "CHOOSE YOUR KITCHEN",
+      "slug": "choose_your_kitchen",
+      "images": [
+        "choose_your_kitchen/1.png",
+        "choose_your_kitchen/2.png",
+        "choose_your_kitchen/3.png"
+      ],
+      "options": [
+        {
+          "id": 1,
+          "label": "Option 1",
+          "image": "choose_your_kitchen/1.png",
+          "rarity": "common"
+        },
+        {
+          "id": 2,
+          "label": "Option 2",
+          "image": "choose_your_kitchen/2.png",
+          "rarity": "common"
+        },
+        {
+          "id": 3,
+          "label": "Mystery Pick",
+          "image": "choose_your_kitchen/3.png",
+          "rarity": "rare",
+          "isMystery": true
+        }
+      ]
+    },
+    {
+      "id": "dream_house_8",
+      "categoryId": "dream_house",
+      "prompt": "CHOOSE YOUR BATHROOM",
+      "slug": "choose_your_bathroom",
+      "images": [
+        "choose_your_bathroom/1.png",
+        "choose_your_bathroom/2.png",
+        "choose_your_bathroom/3.png"
+      ],
+      "options": [
+        {
+          "id": 1,
+          "label": "Option 1",
+          "image": "choose_your_bathroom/1.png",
+          "rarity": "common"
+        },
+        {
+          "id": 2,
+          "label": "Option 2",
+          "image": "choose_your_bathroom/2.png",
+          "rarity": "common"
+        },
+        {
+          "id": 3,
+          "label": "Mystery Pick",
+          "image": "choose_your_bathroom/3.png",
           "rarity": "rare",
           "isMystery": true
         }

@@ -158,6 +158,8 @@ export default function HomeScreen({ categories, dailyQuestion, onStartGame, onP
         style={{ marginTop: 'var(--sp-32)', fontSize: 'var(--text-sm)' }}
       >
         {t('home.footer')}
+        {' · '}
+        <a href="/privacy/" className="underline underline-offset-2 hover:text-white">{t('home.privacy')}</a>
       </m.p>
 
       <LanguagePicker />

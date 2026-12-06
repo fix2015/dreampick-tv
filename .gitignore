@@ -26,3 +26,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only: CDN sources (synced to S3), build output, generated art
+cdn/
+generated-images/
+ios/build/

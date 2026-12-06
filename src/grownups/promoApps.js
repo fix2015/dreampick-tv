@@ -35,14 +35,4 @@ export const PROMO_APPS = [
       de: "Ein persönliches Video vom Weihnachtsmann mit dem Namen Ihres Kindes.",
     },
   },
-  {
-    id: "toymagic", name: "Toy Magic: AR Toys Come Alive", icon: "promo/toymagic.png", ios: "6833927257",
-    text: {
-      en: "Make toys move around your room and film the magic.",
-      pl: "Ożyw zabawki w swoim pokoju i nagraj tę magię.",
-      uk: "Оживіть іграшки у своїй кімнаті та зніміть це диво.",
-      es: "Haz que los juguetes se muevan por tu habitación y graba la magia.",
-      de: "Lass Spielzeug durch dein Zimmer laufen und filme den Zauber.",
-    },
-  },
 ];

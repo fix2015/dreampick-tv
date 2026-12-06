@@ -31,7 +31,7 @@ Images (418MB) and audio prompts are hosted on S3, NOT bundled in Docker:
 - **S3 bucket**: gport (eu-central-1)
 - **S3 prefix**: dreampick-tv/
 - **URLs**: https://gport.s3.eu-central-1.amazonaws.com/dreampick-tv/images/... and .../audio/...
-- **Upload command**: `aws --profile gport s3 sync public/images/ s3://gport/dreampick-tv/images/`
+- **Upload command**: `aws --profile gport s3 sync cdn/images/ s3://gport/dreampick-tv/images/`
 
 ## Manual Deploy
 

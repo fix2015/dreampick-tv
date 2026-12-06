@@ -52,7 +52,22 @@ Flat layout — all components live directly in `src/components/`, all utilities
 
 - JSX files (not TypeScript), ES modules throughout
 - Tailwind v4 integrated via `@tailwindcss/vite` plugin (no `tailwind.config.js`)
-- Vite base path: `/dreampick-tv/` for GitHub Pages, `/` when `CAPACITOR=1` env is set
+- Vite base path: `/dreampick-tv/` for GitHub Pages, `/` when `CAPACITOR=1` or `DOCKER=1` env is set
 - ESLint ignores unused vars matching `^[A-Z_]` pattern (for React component imports)
 - Capacitor config (`capacitor.config.json`): appId `tv.dreampick.app`, serves from `dist/`
 - No test framework configured — no unit or integration tests
+- Images and audio served from S3 CDN (`gport.s3.eu-central-1.amazonaws.com/dreampick-tv`); the `img()` helper in `src/utils/assets.js` builds URLs
+
+### Deployment
+
+Two deployment targets, both triggered via GitHub Actions on push to `main`:
+
+1. **GitHub Pages** (`.github/workflows/deploy-pages.yml`): `npm run build` → GitHub Pages artifact upload. Serves at `/dreampick-tv/` base path.
+2. **AWS EC2** (two-step pipeline): CI (`.github/workflows/ci.yml`) builds Docker image and pushes to GHCR, then Deploy (`.github/workflows/deploy.yml`) triggers on CI success — SSHs to EC2, pulls image, restarts via `infra/docker-compose.prod.yml`. Container runs on `127.0.0.1:3012`, nginx reverse-proxies with SSL at `dreampick-tv.probooking.app`. Deploy can also be triggered manually via `workflow_dispatch`. Infrastructure configs live in `infra/`.
+
+### Styling
+
+Design tokens defined as CSS custom properties in `src/index.css` — spacing (8px grid), colors (brand + rarity tiers), typography scales. Tailwind v4 utilities coexist with semantic `.dp-*` component classes (e.g., `.dp-card`, `.dp-glass`). Mobile-first breakpoints at 480px, 768px, 1024px.
+
+## CDN assets (not bundled)
+`cdn/images` and `cdn/audio` are the source files for S3 (`aws --profile gport s3 sync cdn/images/ s3://gport/dreampick-tv/images/`, same for audio). They are deliberately outside `public/` so Vite does not copy ~420 MB into the web build and the native app bundles. The app loads them from the CDN (`src/utils/assets.js`, `src/audio/promptVoice.js`).

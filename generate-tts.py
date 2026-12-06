@@ -11,7 +11,7 @@ import edge_tts
 VOICE = "en-US-AriaNeural"  # Friendly, energetic female voice
 RATE = "+10%"  # Slightly faster for game energy
 PITCH = "+5Hz"  # Slightly higher pitch for playfulness
-OUTPUT_DIR = "public/audio/prompts"
+OUTPUT_DIR = "cdn/audio/prompts"
 
 def prompt_to_filename(prompt):
     """Convert prompt text to a safe filename."""
