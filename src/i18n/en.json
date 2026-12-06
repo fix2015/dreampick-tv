@@ -111,5 +111,6 @@
   "timer.seconds": {
     "one": "Revealing in {count} second",
     "other": "Revealing in {count} seconds"
-  }
+  },
+  "grownups.button": "Grown-ups"
 }

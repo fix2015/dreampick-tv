@@ -28,7 +28,7 @@ export default function QuestionScreen({
 }) {
   const { t, lang } = useI18n();
   const theme = getTheme(currentIndex);
-  const isRevealed = phase === 'reveal' || phase === 'reward';
+  const isRevealed = phase === 'reveal' || phase === 'reward' || phase === 'done';
   const isDisabled = phase !== 'choosing';
 
   // Play TTS voice for each new question

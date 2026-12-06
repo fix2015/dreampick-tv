@@ -3,6 +3,7 @@ import { shuffleArray, determineRarity, getStarsForRarity } from '../utils/helpe
 import { addCollectedItem, markGameComplete, loadProgress } from '../utils/storage';
 import { getDailyQuestion, recordDailyPlayed } from '../utils/daily';
 import { preloadImages, questionImagePaths } from '../utils/preload';
+import { levelComplete } from '../grownups/core';
 import gameData from '../data/questions.json';
 
 const QUESTIONS_PER_GAME = 10;
@@ -29,6 +30,8 @@ export function useGameState() {
   const questionsAnswered = useRef(0);
   // Games drawn ahead of time (per category) so the first question's images can be preloaded
   const preparedGames = useRef(new Map());
+  // ?shots only (window.__dp.reveal(card, true)): keep the reveal on screen instead of moving on to the reward
+  const holdReveal = useRef(false);
 
   const categories = gameData.categories;
   const dailyQuestion = getDailyQuestion(gameData.questions);
@@ -54,7 +57,10 @@ export function useGameState() {
     preloadImages(questionImagePaths(prepareGame(categoryId)[0]));
   }, [prepareGame]);
 
+  const setHoldReveal = useCallback((on) => { holdReveal.current = !!on; }, []);
+
   const startGame = useCallback((categoryId, playerCount = 1) => {
+    holdReveal.current = false;
     const selected = prepareGame(categoryId);
     preparedGames.current.delete(categoryId); // next round gets a fresh shuffle
     setQuestions(selected);
@@ -97,6 +103,7 @@ export function useGameState() {
   }, []);
 
   const collectReward = useCallback(() => {
+    if (holdReveal.current) return;
     const question = questions[currentIndex];
     if (!question) return;
 
@@ -143,9 +150,13 @@ export function useGameState() {
   }, [questions, currentIndex, selectedCard, players, firstPick]);
 
   const finishGame = useCallback(() => {
-    markGameComplete(streak);
-    if (currentCategory === 'daily') recordDailyPlayed();
-    setScreen('end');
+    const { totalGamesPlayed } = markGameComplete(streak);
+    const daily = currentCategory === 'daily';
+    if (daily) recordDailyPlayed();
+    // Level complete: Learning question / Parent checkpoint (core) before the end screen; never in Daily Pick
+    setPhase('done');
+    setLastReward(null);
+    levelComplete({ daily, roundNumber: totalGamesPlayed, show: () => setScreen('end') });
   }, [streak, currentCategory]);
 
   const nextQuestion = useCallback(() => {
@@ -188,6 +199,39 @@ export function useGameState() {
     setScreen('home');
   }, []);
 
+  /** ?shots only (window.__dp): an end screen with `count` collected items from `categoryId`, no game played. */
+  const showEndForShots = useCallback((categoryId = 'random_mix', count = 6) => {
+    const pool = prepareGame(categoryId);
+    preparedGames.current.delete(categoryId);
+    const rarities = ['legendary', 'rare', 'uncommon', 'common', 'rare', 'uncommon', 'common', 'legendary', 'common', 'uncommon'];
+    const items = pool.slice(0, count).map((q, i) => {
+      const rarity = rarities[i % rarities.length];
+      const card = i % q.options.length;
+      return {
+        id: `${q.id}_${card}_shot${i}`,
+        questionId: q.id,
+        prompt: q.prompt,
+        image: q.options[card].image,
+        rarity,
+        stars: getStarsForRarity(rarity),
+        isLucky: card === 2,
+        isBonus: false,
+        categoryId: q.categoryId,
+      };
+    });
+    setQuestions(pool);
+    setCurrentCategory(categoryId);
+    setPlayers(1);
+    setDuoResults([]);
+    setSessionItems(items);
+    setSessionStars(items.reduce((n, it) => n + it.stars, 0));
+    setStreak(items.length);
+    setDreamEnergy(Math.min(100, items.length * 15));
+    setShowSubscribe(false);
+    setPhase('done');
+    setScreen('end');
+  }, [prepareGame]);
+
   // Warm the cache for the upcoming question while the current one is played
   const upcomingQuestion = questions[currentIndex + 1];
   useEffect(() => {
@@ -226,5 +270,7 @@ export function useGameState() {
     nextQuestion,
     dismissSubscribe,
     goHome,
+    showEndForShots,
+    setHoldReveal,
   };
 }

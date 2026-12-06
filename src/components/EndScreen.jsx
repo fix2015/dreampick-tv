@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { m } from 'framer-motion';
 import { getRarityColor } from '../utils/helpers';
 import { img } from '../utils/assets';
@@ -6,6 +6,8 @@ import Confetti from './Confetti';
 import YouTubeLink from './YouTubeLink';
 import DuoSummary from './DuoSummary';
 import ShareButton from './ShareButton';
+import PromoCard from './PromoCard';
+import { loadProgress } from '../utils/storage';
 import { useI18n, questionTitle } from '../i18n/i18n';
 
 export default function EndScreen({ sessionItems, duoResults, sessionStars, streak, onPlayAgain, onGoHome, play }) {
@@ -14,6 +16,8 @@ export default function EndScreen({ sessionItems, duoResults, sessionStars, stre
     play('confetti');
   }, [play]);
 
+  // finished games so far (markGameComplete ran before this screen): the promo card shows on every 2nd one
+  const [gamesPlayed] = useState(() => loadProgress().totalGamesPlayed);
   const luckyCount = sessionItems.filter(i => i.isLucky).length;
   const rareCount = sessionItems.filter(i => i.rarity === 'rare' || i.rarity === 'legendary').length;
 
@@ -160,6 +164,8 @@ export default function EndScreen({ sessionItems, duoResults, sessionStars, stre
             {t('subscribe.button')}
           </YouTubeLink>
         </m.div>
+
+        <PromoCard round={gamesPlayed} />
       </div>
     </div>
   );

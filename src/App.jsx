@@ -1,12 +1,16 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import HomeScreen from './components/HomeScreen';
 import MuteButton from './components/MuteButton';
+import GrownupsButton from './components/GrownupsButton';
 import OfflineScreen from './components/OfflineScreen';
 import { useConnectivity } from './hooks/useConnectivity';
 import { useGameState } from './hooks/useGameState';
 import { useSound } from './hooks/useSound';
 import { stopPromptVoice } from './audio/promptVoice';
 import { preloadImages, questionImagePaths, saveDataEnabled, whenIdle } from './utils/preload';
+import { isShots, sessionGate, setPlaying } from './grownups/core';
+import { installShotHooks } from './grownups/shots';
+import { synth } from './vendor/games-core/audio';
 
 // Animation-heavy screens are split out of the startup bundle and prefetched when idle
 const loadQuestionScreen = () => import('./components/QuestionScreen');
@@ -51,10 +55,42 @@ export default function App() {
     nextQuestion,
     dismissSubscribe,
     goHome,
+    showEndForShots,
+    setHoldReveal,
   } = useGameState();
 
   const { play, isMuted, toggleMute, startBgm, stopBgm } = useSound();
   const { online, checking, retry } = useConnectivity();
+
+  // Parent mode: the warm-up comes over home at launch (core repeats it after > 10 min away)
+  const gateStarted = useRef(false);
+  useEffect(() => {
+    if (screen !== 'home' || gateStarted.current) return;
+    gateStarted.current = true;
+    sessionGate();
+  }, [screen]);
+
+  // Parent mode's play clock counts only while a round is on screen
+  useEffect(() => {
+    setPlaying(screen === 'game');
+  }, [screen]);
+
+  // Learning / Parent mode sounds follow DreamPick's mute button
+  useEffect(() => {
+    synth.enabled = !isMuted;
+  }, [isMuted]);
+
+  // ?shots only: window.__dp hooks for store screenshots / e2e
+  const shotApi = useRef(null);
+  useEffect(() => {
+    shotApi.current = {
+      screen, phase, currentIndex, totalQuestions, sessionItems, currentCategory,
+      startGame, goHome, selectCard, onCountdownComplete, collectReward, nextQuestion, showEndForShots, setHoldReveal,
+    };
+  });
+  useEffect(() => {
+    if (isShots()) installShotHooks(() => shotApi.current);
+  }, []);
 
   // While the home screen shows: prefetch screen chunks and the first question's images
   useEffect(() => {
@@ -168,6 +204,8 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      {screen === 'home' && <GrownupsButton onClick={() => play('buttonClick')} />}
 
       <MuteButton isMuted={isMuted} onToggle={toggleMute} />
 

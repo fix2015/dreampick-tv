@@ -198,5 +198,6 @@
     "few": "Odkrycie za {count} sekundy",
     "many": "Odkrycie za {count} sekund",
     "other": "Odkrycie za {count} sekundy"
-  }
+  },
+  "grownups.button": "Dla dorosłych"
 }

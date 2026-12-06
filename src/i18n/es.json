@@ -182,5 +182,6 @@
   "timer.seconds": {
     "one": "Se revela en {count} segundo",
     "other": "Se revela en {count} segundos"
-  }
+  },
+  "grownups.button": "Para adultos"
 }
